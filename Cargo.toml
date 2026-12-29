@@ -22,7 +22,7 @@ name = "envguard-cli"
 path = "src/bin/envguard_cli.rs"
 
 [dependencies]
-aes-gcm = "0.10"
+aes-gcm = "0.11"
 argon2 = "0.5"
 chrono = { version = "0.4", features = ["serde"] }
 directories = "5"
