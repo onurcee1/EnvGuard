@@ -133,7 +133,11 @@ pub fn parse_env_content(content: &str) -> Vec<EnvEntry> {
             continue;
         };
         let key = k.trim();
-        if key.is_empty() || !key.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.') {
+        if key.is_empty()
+            || !key
+                .chars()
+                .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '.')
+        {
             continue;
         }
         let val = v.trim();
@@ -154,10 +158,7 @@ fn find_repo_root(start_dir: &Path) -> Option<PathBuf> {
         if cur.join(".git").exists() {
             return Some(cur.to_path_buf());
         }
-        match cur.parent() {
-            Some(p) => cur = p,
-            None => return None,
-        }
+        cur = cur.parent()?;
     }
 }
 
@@ -217,9 +218,7 @@ fn match_gitignore_pattern(pat: &str, rel_path: &str, file_name: &str) -> bool {
 }
 
 fn check_git_tracked(repo_root: &Path, env_path: &Path) -> bool {
-    let rel = env_path
-        .strip_prefix(repo_root)
-        .unwrap_or(env_path);
+    let rel = env_path.strip_prefix(repo_root).unwrap_or(env_path);
     let mut cmd = Command::new("git");
     cmd.arg("-C")
         .arg(repo_root)
@@ -305,7 +304,11 @@ pub fn scan_directory(root: &Path, max_depth: usize) -> Vec<EnvFileReport> {
         a.risk
             .cmp(&b.risk)
             .then_with(|| a.is_template.cmp(&b.is_template))
-            .then_with(|| a.project_name.to_lowercase().cmp(&b.project_name.to_lowercase()))
+            .then_with(|| {
+                a.project_name
+                    .to_lowercase()
+                    .cmp(&b.project_name.to_lowercase())
+            })
             .then_with(|| a.file_name.cmp(&b.file_name))
     });
     reports
@@ -458,7 +461,10 @@ pub fn generate_env_example(env_path: &Path) -> Result<PathBuf, String> {
             continue;
         }
         let has_export = trimmed.starts_with("export ");
-        let body = trimmed.strip_prefix("export ").map(str::trim).unwrap_or(trimmed);
+        let body = trimmed
+            .strip_prefix("export ")
+            .map(str::trim)
+            .unwrap_or(trimmed);
         let Some((k, v)) = body.split_once('=') else {
             out_lines.push(line.to_string());
             continue;

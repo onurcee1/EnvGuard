@@ -29,7 +29,7 @@ pub fn build_rgba(size: usize) -> Vec<u8> {
 
             // Shield silhouette centered around (0.5, 0.5)
             let sx = (u - 0.5).abs();
-            let in_shield = if v >= 0.20 && v <= 0.54 {
+            let in_shield = if (0.20..=0.54).contains(&v) {
                 sx <= 0.24
             } else if v > 0.54 && v <= 0.82 {
                 let t = (v - 0.54) / 0.28;
@@ -38,7 +38,7 @@ pub fn build_rgba(size: usize) -> Vec<u8> {
                 false
             };
 
-            let in_inner_shield = if v >= 0.26 && v <= 0.53 {
+            let in_inner_shield = if (0.26..=0.53).contains(&v) {
                 sx <= 0.175
             } else if v > 0.53 && v <= 0.74 {
                 let t = (v - 0.53) / 0.21;
@@ -60,7 +60,7 @@ pub fn build_rgba(size: usize) -> Vec<u8> {
 
             // Keyhole dot + stem inside shield
             let dist_dot = (u - 0.5).hypot(v - 0.45);
-            let in_stem = sx <= 0.032 && v >= 0.47 && v <= 0.62;
+            let in_stem = sx <= 0.032 && (0.47..=0.62).contains(&v);
             if dist_dot <= 0.068 || in_stem {
                 r = 134.0;
                 g = 239.0;

@@ -208,9 +208,19 @@ impl EnvGuardApp {
                         .corner_radius(CornerRadius::same(7))
                         .inner_margin(Margin::symmetric(7, 3))
                         .show(ui, |ui| {
-                            ui.label(RichText::new("EG").size(12.0).strong().color(pal.accent_text));
+                            ui.label(
+                                RichText::new("EG")
+                                    .size(12.0)
+                                    .strong()
+                                    .color(pal.accent_text),
+                            );
                         });
-                    ui.label(RichText::new("EnvGuard").size(16.5).strong().color(pal.text));
+                    ui.label(
+                        RichText::new("EnvGuard")
+                            .size(16.5)
+                            .strong()
+                            .color(pal.text),
+                    );
 
                     let badge = if self.scanning {
                         self.tr("SCANNING…", "TARANIYOR…")
@@ -218,16 +228,21 @@ impl EnvGuardApp {
                         self.tr("OFFLINE", "ÇEVRİMDIŞI")
                     };
                     egui::Frame::new()
-                        .fill(if self.scanning { pal.warn_soft } else { pal.accent_soft })
+                        .fill(if self.scanning {
+                            pal.warn_soft
+                        } else {
+                            pal.accent_soft
+                        })
                         .corner_radius(CornerRadius::same(12))
                         .inner_margin(Margin::symmetric(8, 2))
                         .show(ui, |ui| {
-                            ui.label(
-                                RichText::new(badge)
-                                    .size(9.5)
-                                    .strong()
-                                    .color(if self.scanning { pal.warn } else { pal.accent_text }),
-                            );
+                            ui.label(RichText::new(badge).size(9.5).strong().color(
+                                if self.scanning {
+                                    pal.warn
+                                } else {
+                                    pal.accent_text
+                                },
+                            ));
                         });
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -260,13 +275,13 @@ impl EnvGuardApp {
                         } else {
                             self.tr("Encrypted Vault", "Şifreli Kasa")
                         };
-                        let vault_btn = egui::Button::new(
-                            RichText::new(vault_lbl).strong().color(if self.active_view == ActiveView::Vault {
+                        let vault_btn = egui::Button::new(RichText::new(vault_lbl).strong().color(
+                            if self.active_view == ActiveView::Vault {
                                 Color32::WHITE
                             } else {
                                 pal.accent_text
-                            }),
-                        )
+                            },
+                        ))
                         .fill(if self.active_view == ActiveView::Vault {
                             pal.accent
                         } else {
@@ -295,16 +310,21 @@ impl EnvGuardApp {
                                 .desired_width((ui.available_width() - 190.0).max(160.0))
                                 .margin(Margin::symmetric(10, 6)),
                         );
-                        let enter = resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                        if cfg!(target_os = "windows") && ui.button(self.tr("Browse…", "Seç…")).clicked() {
+                        let enter =
+                            resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                        if cfg!(target_os = "windows")
+                            && ui.button(self.tr("Browse…", "Seç…")).clicked()
+                        {
                             if let Some(dir) = platform::pick_folder() {
                                 scan_now = Some(dir);
                             }
                         }
                         let scan_lbl = self.tr("Scan", "Tara");
-                        let scan_btn = egui::Button::new(RichText::new(scan_lbl).strong().color(Color32::WHITE))
-                            .fill(pal.accent)
-                            .corner_radius(CornerRadius::same(8));
+                        let scan_btn = egui::Button::new(
+                            RichText::new(scan_lbl).strong().color(Color32::WHITE),
+                        )
+                        .fill(pal.accent)
+                        .corner_radius(CornerRadius::same(8));
                         if ui.add_enabled(!self.scanning, scan_btn).clicked() || enter {
                             scan_now = Some(PathBuf::from(self.scan_root_input.trim()));
                         }
@@ -318,10 +338,12 @@ impl EnvGuardApp {
                                 .color(pal.text_subtle),
                         );
                         for (label, path) in platform::quick_roots() {
-                            let chip = egui::Button::new(RichText::new(label).size(11.0).color(pal.text_muted))
-                                .fill(pal.card)
-                                .stroke(Stroke::new(1.0_f32, pal.border))
-                                .corner_radius(CornerRadius::same(12));
+                            let chip = egui::Button::new(
+                                RichText::new(label).size(11.0).color(pal.text_muted),
+                            )
+                            .fill(pal.card)
+                            .stroke(Stroke::new(1.0_f32, pal.border))
+                            .corner_radius(CornerRadius::same(12));
                             if ui.add(chip).clicked() {
                                 scan_now = Some(path);
                             }
@@ -347,8 +369,7 @@ impl EnvGuardApp {
             .reports
             .iter()
             .filter(|r| {
-                !r.is_template
-                    && (!r.missing_in_example.is_empty() || !r.missing_in_env.is_empty())
+                !r.is_template && (!r.missing_in_example.is_empty() || !r.missing_in_env.is_empty())
             })
             .count();
 
@@ -370,19 +391,35 @@ impl EnvGuardApp {
                         (
                             self.tr("Git Exposure", "Git Riski"),
                             risky.to_string(),
-                            if risky > 0 { pal.danger } else { pal.accent_text },
+                            if risky > 0 {
+                                pal.danger
+                            } else {
+                                pal.accent_text
+                            },
                             if risky > 0 { pal.danger_soft } else { pal.card },
                         ),
                         (
                             self.tr("Secrets Found", "Algılanan Sır"),
                             secrets_n.to_string(),
-                            if secrets_n > 0 { pal.warn } else { pal.accent_text },
-                            if secrets_n > 0 { pal.warn_soft } else { pal.card },
+                            if secrets_n > 0 {
+                                pal.warn
+                            } else {
+                                pal.accent_text
+                            },
+                            if secrets_n > 0 {
+                                pal.warn_soft
+                            } else {
+                                pal.card
+                            },
                         ),
                         (
                             self.tr("Example Drift", "Şablon Farkı"),
                             drift_n.to_string(),
-                            if drift_n > 0 { pal.info } else { pal.text_muted },
+                            if drift_n > 0 {
+                                pal.info
+                            } else {
+                                pal.text_muted
+                            },
                             if drift_n > 0 { pal.info_soft } else { pal.card },
                         ),
                     ];
@@ -413,10 +450,11 @@ impl EnvGuardApp {
                     for (tab, label) in tabs {
                         let sel = self.filter == tab;
                         let btn = egui::Button::new(
-                            RichText::new(label)
-                                .size(11.5)
-                                .strong()
-                                .color(if sel { pal.accent_text } else { pal.text_muted }),
+                            RichText::new(label).size(11.5).strong().color(if sel {
+                                pal.accent_text
+                            } else {
+                                pal.text_muted
+                            }),
                         )
                         .fill(if sel { pal.accent_soft } else { pal.card })
                         .stroke(Stroke::new(
@@ -483,7 +521,11 @@ impl EnvGuardApp {
                                 .corner_radius(CornerRadius::same(11))
                                 .stroke(Stroke::new(
                                     1.0_f32,
-                                    if is_sel { pal.border_accent } else { pal.border },
+                                    if is_sel {
+                                        pal.border_accent
+                                    } else {
+                                        pal.border
+                                    },
                                 ))
                                 .inner_margin(Margin::symmetric(10, 8));
 
@@ -520,25 +562,34 @@ impl EnvGuardApp {
                                             egui::Layout::right_to_left(egui::Align::Center),
                                             |ui| {
                                                 ui.label(
-                                                    RichText::new(format!("{} keys", report.entries.len()))
-                                                        .size(10.0)
-                                                        .color(pal.text_subtle),
+                                                    RichText::new(format!(
+                                                        "{} keys",
+                                                        report.entries.len()
+                                                    ))
+                                                    .size(10.0)
+                                                    .color(pal.text_subtle),
                                                 );
                                             },
                                         );
                                     });
                                     ui.add_space(3.0);
                                     ui.label(
-                                        RichText::new(format!("{} / {}", report.project_name, report.file_name))
-                                            .size(12.5)
-                                            .strong()
-                                            .color(pal.text),
+                                        RichText::new(format!(
+                                            "{} / {}",
+                                            report.project_name, report.file_name
+                                        ))
+                                        .size(12.5)
+                                        .strong()
+                                        .color(pal.text),
                                     );
                                     if report.secret_count > 0 {
                                         ui.label(
-                                            RichText::new(format!("{} secret(s) detected", report.secret_count))
-                                                .size(10.5)
-                                                .color(pal.warn),
+                                            RichText::new(format!(
+                                                "{} secret(s) detected",
+                                                report.secret_count
+                                            ))
+                                            .size(10.5)
+                                            .color(pal.warn),
                                         );
                                     }
                                 })
@@ -614,13 +665,12 @@ impl EnvGuardApp {
                         }
                     }
 
-                    if !report.is_template {
-                        if ui
+                    if !report.is_template
+                        && ui
                             .button(self.tr("Generate .env.example", ".env.example Üret"))
                             .clicked()
-                        {
-                            do_gen_example = Some(report.path.clone());
-                        }
+                    {
+                        do_gen_example = Some(report.path.clone());
                     }
 
                     let rev_lbl = if is_revealed {
@@ -794,7 +844,12 @@ impl EnvGuardApp {
         if let Some(env_path) = do_gen_example {
             match scanner::generate_env_example(&env_path) {
                 Ok(dest) => {
-                    self.toast(format!("Generated {}", dest.file_name().and_then(|n| n.to_str()).unwrap_or(".env.example")));
+                    self.toast(format!(
+                        "Generated {}",
+                        dest.file_name()
+                            .and_then(|n| n.to_str())
+                            .unwrap_or(".env.example")
+                    ));
                     if let Some(root) = self.last_scan_root.clone() {
                         self.start_scan(root);
                     }
@@ -1068,7 +1123,12 @@ impl EnvGuardApp {
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if let Some((ref msg, ts)) = self.status_toast {
                             if ts.elapsed() < Duration::from_secs(5) {
-                                ui.label(RichText::new(msg).size(11.5).strong().color(pal.accent_text));
+                                ui.label(
+                                    RichText::new(msg)
+                                        .size(11.5)
+                                        .strong()
+                                        .color(pal.accent_text),
+                                );
                             }
                         }
                     });

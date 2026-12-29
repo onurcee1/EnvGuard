@@ -66,8 +66,7 @@ pub fn is_safe_relative_path(rel: &str) -> bool {
     if rel.is_empty() || p.is_absolute() || rel.contains('\\') {
         return false;
     }
-    p.components()
-        .all(|c| matches!(c, Component::Normal(_)))
+    p.components().all(|c| matches!(c, Component::Normal(_)))
 }
 
 pub fn backup_to_vault(
@@ -111,8 +110,7 @@ pub fn backup_to_vault(
     OsRng.fill_bytes(&mut nonce_bytes);
 
     let key = derive_key(password, &salt)?;
-    let cipher =
-        Aes256Gcm::new_from_slice(&*key).map_err(|e| format!("Cipher init error: {e}"))?;
+    let cipher = Aes256Gcm::new_from_slice(&*key).map_err(|e| format!("Cipher init error: {e}"))?;
     let ciphertext = cipher
         .encrypt(Nonce::from_slice(&nonce_bytes), plaintext.as_slice())
         .map_err(|_| "Encryption failed.".to_string())?;
@@ -148,8 +146,7 @@ pub fn decrypt_vault(vault_path: &Path, password: &str) -> Result<VaultPayload, 
     let ciphertext = &raw[HEADER_LEN..];
 
     let key = derive_key(password, &salt)?;
-    let cipher =
-        Aes256Gcm::new_from_slice(&*key).map_err(|e| format!("Cipher init error: {e}"))?;
+    let cipher = Aes256Gcm::new_from_slice(&*key).map_err(|e| format!("Cipher init error: {e}"))?;
     let plaintext = cipher
         .decrypt(Nonce::from_slice(&nonce_bytes), ciphertext)
         .map_err(|_| "Decryption failed — wrong password or corrupted vault.".to_string())?;

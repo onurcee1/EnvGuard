@@ -24,9 +24,10 @@ pub fn load_system_fonts(ctx: &egui::Context) {
     ];
 
     if let Some(bytes) = first_existing_bytes(proportional_candidates) {
-        fonts
-            .font_data
-            .insert("system_ui".to_owned(), Arc::new(FontData::from_owned(bytes)));
+        fonts.font_data.insert(
+            "system_ui".to_owned(),
+            Arc::new(FontData::from_owned(bytes)),
+        );
         fonts
             .families
             .entry(FontFamily::Proportional)
@@ -35,9 +36,10 @@ pub fn load_system_fonts(ctx: &egui::Context) {
     }
 
     if let Some(bytes) = first_existing_bytes(mono_candidates) {
-        fonts
-            .font_data
-            .insert("system_mono".to_owned(), Arc::new(FontData::from_owned(bytes)));
+        fonts.font_data.insert(
+            "system_mono".to_owned(),
+            Arc::new(FontData::from_owned(bytes)),
+        );
         fonts
             .families
             .entry(FontFamily::Monospace)

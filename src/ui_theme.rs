@@ -104,7 +104,11 @@ pub fn apply_theme(ctx: &egui::Context, mode: ThemeMode) -> Palette {
     };
 
     let pal = Palette::from_dark_mode(dark);
-    let mut visuals = if dark { Visuals::dark() } else { Visuals::light() };
+    let mut visuals = if dark {
+        Visuals::dark()
+    } else {
+        Visuals::light()
+    };
 
     visuals.panel_fill = pal.bg;
     visuals.window_fill = pal.panel;

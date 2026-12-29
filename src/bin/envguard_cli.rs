@@ -80,11 +80,20 @@ fn main() {
                 );
                 for e in &r.entries {
                     if let Some(kind) = e.secret_kind {
-                        println!("    ! {} = {} [{}]", e.key, secrets::mask_value(&e.value), kind.label());
+                        println!(
+                            "    ! {} = {} [{}]",
+                            e.key,
+                            secrets::mask_value(&e.value),
+                            kind.label()
+                        );
                     }
                 }
             }
-            println!("\nScanned {} .env file(s) — {} risky.", reports.len(), risky);
+            println!(
+                "\nScanned {} .env file(s) — {} risky.",
+                reports.len(),
+                risky
+            );
             if risky > 0 {
                 process::exit(2);
             }
@@ -97,7 +106,10 @@ fn main() {
             let reports = scanner::scan_directory(&root, 6);
             let mut fixed = 0usize;
             for r in &reports {
-                if matches!(r.git_state, scanner::GitState::Unignored | scanner::GitState::Tracked) {
+                if matches!(
+                    r.git_state,
+                    scanner::GitState::Unignored | scanner::GitState::Tracked
+                ) {
                     match scanner::fix_gitignore(r) {
                         Ok(gi) => {
                             println!("Updated {}", gi.display());

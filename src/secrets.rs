@@ -101,23 +101,54 @@ pub fn is_placeholder_value(val: &str) -> bool {
         return true;
     }
     const MARKERS: &[&str] = &[
-        "your_", "your-", "changeme", "change_me", "replace_me", "placeholder",
-        "example", "xxx", "todo", "dummy", "secret_here", "api_key_here",
-        "put_your", "insert_", "null", "none",
+        "your_",
+        "your-",
+        "changeme",
+        "change_me",
+        "replace_me",
+        "placeholder",
+        "example",
+        "xxx",
+        "todo",
+        "dummy",
+        "secret_here",
+        "api_key_here",
+        "put_your",
+        "insert_",
+        "null",
+        "none",
     ];
     if MARKERS.iter().any(|m| lower.contains(m)) {
         return true;
     }
-    trimmed.chars().all(|c| c == '*' || c == '•' || c == 'x' || c == 'X')
+    trimmed
+        .chars()
+        .all(|c| c == '*' || c == '•' || c == 'x' || c == 'X')
 }
 
 pub fn is_sensitive_key_name(key: &str) -> bool {
     let upper = key.trim().to_uppercase();
     const WORDS: &[&str] = &[
-        "SECRET", "PASSWORD", "PASSWD", "PWD", "TOKEN", "API_KEY", "APIKEY",
-        "PRIVATE_KEY", "ACCESS_KEY", "CLIENT_SECRET", "AUTH_KEY", "WEBHOOK",
-        "SIGNING_KEY", "ENCRYPTION_KEY", "DATABASE_URL", "DB_PASS", "REDIS_URL",
-        "MONGO_URI", "MONGODB_URI", "SMTP_PASS",
+        "SECRET",
+        "PASSWORD",
+        "PASSWD",
+        "PWD",
+        "TOKEN",
+        "API_KEY",
+        "APIKEY",
+        "PRIVATE_KEY",
+        "ACCESS_KEY",
+        "CLIENT_SECRET",
+        "AUTH_KEY",
+        "WEBHOOK",
+        "SIGNING_KEY",
+        "ENCRYPTION_KEY",
+        "DATABASE_URL",
+        "DB_PASS",
+        "REDIS_URL",
+        "MONGO_URI",
+        "MONGODB_URI",
+        "SMTP_PASS",
     ];
     WORDS.iter().any(|w| upper.contains(w))
 }
@@ -166,10 +197,7 @@ mod tests {
             classify_env_pair("DATABASE_URL", "postgres://user:pass@localhost:5432/app"),
             Some(SecretKind::DbUrl)
         );
-        assert_eq!(
-            classify_env_pair("OPENAI_API_KEY", "<YOUR_API_KEY>"),
-            None
-        );
+        assert_eq!(classify_env_pair("OPENAI_API_KEY", "<YOUR_API_KEY>"), None);
         assert_eq!(
             classify_env_pair("JWT_SECRET", "super-long-production-secret-123"),
             Some(SecretKind::SensitiveKey)
