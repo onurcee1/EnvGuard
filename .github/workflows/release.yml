@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            gui_bin: envguard.exe
+            cli_bin: envguard-cli.exe
+            gui_asset: EnvGuard-windows-x64.exe
+            cli_asset: envguard-cli-windows-x64.exe
+          - os: ubuntu-latest
+            gui_bin: envguard
+            cli_bin: envguard-cli
+            gui_asset: EnvGuard-linux-x64
+            cli_asset: envguard-cli-linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux GUI dev deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libasound2-dev libudev-dev libwayland-dev libx11-dev \
+            libxkbcommon-dev libxcb-render0-dev libxcb-shape0-dev \
+            libxcb-xfixes0-dev libssl-dev
+
+      - name: Build release binaries
+        run: cargo build --release --bins
+
+      - name: Rename release assets
+        shell: bash
+        run: |
+          cp "target/release/${{ matrix.gui_bin }}" "${{ matrix.gui_asset }}"
+          cp "target/release/${{ matrix.cli_bin }}" "${{ matrix.cli_asset }}"
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ matrix.gui_asset }}
+            ${{ matrix.cli_asset }}
+          generate_release_notes: true

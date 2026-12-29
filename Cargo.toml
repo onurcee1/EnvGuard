@@ -1,0 +1,44 @@
+[package]
+name = "envguard"
+version = "0.1.0"
+edition = "2021"
+resolver = "2"
+default-run = "envguard"
+description = "100% offline Rust .env auditor, git-leak detector, .env.example generator & AES-256-GCM encrypted vault backup (GUI + CLI)."
+license = "MIT"
+repository = "https://github.com/onurcee1/EnvGuard"
+readme = "README.md"
+
+[lib]
+name = "envguard"
+path = "src/lib.rs"
+
+[[bin]]
+name = "envguard"
+path = "src/main.rs"
+
+[[bin]]
+name = "envguard-cli"
+path = "src/bin/envguard_cli.rs"
+
+[dependencies]
+aes-gcm = "0.10"
+argon2 = "0.5"
+chrono = { version = "0.4", features = ["serde"] }
+directories = "5"
+eframe = "=0.31.1"
+rand = "0.8"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+rfd = "0.15"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
