@@ -28,7 +28,7 @@ jobs:
             checksum: SHA256SUMS-linux-x64.txt
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Install Linux GUI dev deps
