@@ -19,11 +19,13 @@ jobs:
             cli_bin: envguard-cli.exe
             gui_asset: EnvGuard-windows-x64.exe
             cli_asset: envguard-cli-windows-x64.exe
+            checksum: SHA256SUMS-windows-x64.txt
           - os: ubuntu-latest
             gui_bin: envguard
             cli_bin: envguard-cli
             gui_asset: EnvGuard-linux-x64
             cli_asset: envguard-cli-linux-x64
+            checksum: SHA256SUMS-linux-x64.txt
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -41,11 +43,13 @@ jobs:
       - name: Build release binaries
         run: cargo build --release --bins
 
-      - name: Rename release assets
+      - name: Prepare binaries and SHA-256 checksums
         shell: bash
         run: |
           cp "target/release/${{ matrix.gui_bin }}" "${{ matrix.gui_asset }}"
           cp "target/release/${{ matrix.cli_bin }}" "${{ matrix.cli_asset }}"
+          sha256sum "${{ matrix.gui_asset }}" "${{ matrix.cli_asset }}" > "${{ matrix.checksum }}"
+          cat "${{ matrix.checksum }}"
 
       - name: Upload to GitHub Release
         uses: softprops/action-gh-release@v2
@@ -53,4 +57,5 @@ jobs:
           files: |
             ${{ matrix.gui_asset }}
             ${{ matrix.cli_asset }}
+            ${{ matrix.checksum }}
           generate_release_notes: true

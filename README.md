@@ -86,5 +86,12 @@ sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libx11-dev \
   libxkbcommon-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libssl-dev
 ```
 
+## Documentation & Security
+
+- [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — exact `ENVG1` cryptographic design and explicit non-goals
+- [`SECURITY.md`](SECURITY.md) — private vulnerability reporting
+- [`CHANGELOG.md`](CHANGELOG.md) — version history
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — local dev checks (`fmt`, `clippy`, `test`)
+
 ## License
 MIT © [onurcee1](https://github.com/onurcee1)

@@ -1,0 +1,40 @@
+name: Bug Report
+description: Report a scanner bug, .gitignore mismatch, vault error, or UI issue
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - GUI (EnvGuard)
+        - CLI (envguard-cli)
+        - Vault (.envguard encryption/restore)
+        - Scanner / .gitignore matching
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11
+        - Windows 10
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EnvGuard Version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Use ONLY synthetic test values — never paste real secrets or vault passwords.
+    validations:
+      required: true
