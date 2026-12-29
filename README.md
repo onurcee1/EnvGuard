@@ -36,6 +36,13 @@ Most developers have dozens of `.env` files scattered across local projects:
 
 ## Install
 
+### Scoop (One Command — Windows)
+Installs both `EnvGuard` (GUI shortcut) and `envguard-cli` into your `PATH`:
+```powershell
+scoop bucket add onurcee1 https://github.com/onurcee1/scoop-bucket
+scoop install onurcee1/envguard
+```
+
 ### Download Binaries
 Grab the latest release from **[Releases](https://github.com/onurcee1/EnvGuard/releases/latest)**:
 - **Windows (x64):** `EnvGuard-windows-x64.exe` (GUI) & `envguard-cli-windows-x64.exe` (CLI)
