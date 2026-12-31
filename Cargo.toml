@@ -25,7 +25,7 @@ path = "src/bin/envguard_cli.rs"
 aes-gcm = "0.10"
 argon2 = "0.5"
 chrono = { version = "0.4", features = ["serde"] }
-directories = "5"
+directories = "6"
 eframe = "=0.31.1"
 rand = "0.8"
 regex = "1"
